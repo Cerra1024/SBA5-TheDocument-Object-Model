@@ -17,7 +17,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 function renderPosts() {
-  postsContainer.innerHTML = ""; // Clear existing posts
+  postsContainer.innerHTML = ""; 
 
   posts.forEach(post => {
     const postDiv = document.createElement("div");
@@ -54,3 +54,49 @@ function validateForm() {
 
   return isValid;
 }
+
+postForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (!validateForm()) return;
+
+  const newPost = {
+    id: editPostId || Date.now(),
+    title: postTitle.value,
+    content: postContent.value
+  };
+
+  if (editPostId) {
+    
+  
+    posts = posts.map(post => post.id === editPostId ? newPost : post);
+    editPostId = null;
+  } else {
+   
+    posts.push(newPost);
+  }
+
+  localStorage.setItem("posts", JSON.stringify(posts));
+  renderPosts();
+  postForm.reset();
+});
+
+postsContainer.addEventListener("click", (e) => {
+  const postDiv = e.target.closest(".post");
+  if (!postDiv) return;
+
+  const postId = Number(postDiv.dataset.id);
+
+  if (e.target.classList.contains("deleteBtn")) {
+    posts = posts.filter(post => post.id !== postId);
+    localStorage.setItem("posts", JSON.stringify(posts));
+    renderPosts();
+  }
+
+  if (e.target.classList.contains("editBtn")) {
+    const post = posts.find(post => post.id === postId);
+    postTitle.value = post.title;
+    postContent.value = post.content;
+    editPostId = postId;
+  }
+});
