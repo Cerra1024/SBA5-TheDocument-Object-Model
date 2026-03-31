@@ -34,3 +34,23 @@ function renderPosts() {
     postsContainer.appendChild(postDiv);
   });
 }
+
+function validateForm() {
+  let isValid = true;
+
+  if (!postTitle.value.trim()) {
+    titleError.textContent = "Title is required";
+    isValid = false;
+  } else {
+    titleError.textContent = "";
+  }
+
+  if (!postContent.value.trim()) {
+    contentError.textContent = "Content is required";
+    isValid = false;
+  } else {
+    contentError.textContent = "";
+  }
+
+  return isValid;
+}

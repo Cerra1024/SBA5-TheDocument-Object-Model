@@ -1,0 +1,6 @@
+
+form { margin-bottom: 20px; }
+input, textarea { width: 100%; padding: 8px; margin-bottom: 5px; }
+.error-message { color: red; font-size: 0.9em; min-height: 1em; }
+.post { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+.post button { margin-right: 5px; }
