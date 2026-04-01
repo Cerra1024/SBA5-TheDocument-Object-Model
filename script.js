@@ -27,6 +27,7 @@ function renderPosts() {
     postDiv.innerHTML = `
       <h3>${post.title}</h3>
       <p>${post.content}</p>
+      <p><small>${post.createdAt || ""}</small></p>
       <button class="editBtn">Edit</button>
       <button class="deleteBtn">Delete</button>
     `;
@@ -63,7 +64,8 @@ postForm.addEventListener("submit", (e) => {
   const newPost = {
     id: editPostId || Date.now(),
     title: postTitle.value,
-    content: postContent.value
+    content: postContent.value,
+    createdAt: new Date().toLocaleString()
   };
 
   if (editPostId) {
@@ -99,4 +101,4 @@ postsContainer.addEventListener("click", (e) => {
     postContent.value = post.content;
     editPostId = postId;
   }
-});
+}); 
